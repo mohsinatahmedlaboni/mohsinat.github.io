@@ -1,20 +1,42 @@
-# Mohsinat Academic Website
+# Sector Template — How to Replicate
 
-This is a simple static academic portfolio website.
+This is the template for **one sector** (Energy). To add another sector (e.g. Agriculture):
 
-## Files
-- index.html
-- style.css
-- Mohsinat_CV_PrM.docx
+1. Copy `sectors/energy.md` → `sectors/agriculture.md`, edit content.
+2. Copy the whole `sectors/energy/` folder → `sectors/agriculture/`, rename nothing (keep `calculations.md`, `sources.md`, `literature.md`, `methodology.md`).
+3. Update the "Back to [Sector]" link at the top of each sub-page.
+4. Update file paths under `data/` to match the new sector's Excel files.
+5. Add the new sector to your homepage (`index.md`) sector list.
 
-## How to publish on GitHub Pages
-1. Create a GitHub repository named: yourusername.github.io
-2. Upload these files into the repository.
-3. Go to Settings > Pages.
-4. Choose Deploy from branch.
-5. Select main branch and root folder.
-6. Your website will be published at https://yourusername.github.io
+## Suggested full repo structure
 
-## Recommended next step
-Convert the CV DOCX into PDF and replace the CV button link with:
-Mohsinat_Ahmed_Laboni_CV.pdf
+```
+/
+  index.md              → homepage, links to all sectors
+  methodology.md        → cross-sector methodology (QA/QC, tiers, uncertainty)
+  references.md         → master bibliography across all sectors
+  /sectors
+    energy.md
+    agriculture.md
+    ippu.md
+    lulucf.md
+    waste.md
+    /energy
+      calculations.md
+      sources.md
+      literature.md
+      methodology.md
+    /agriculture
+      ... (same 4 files)
+    ...
+  /data
+    energy_1A1_2023.xlsx
+    agriculture_*.xlsx
+    ...
+  /references            (optional — PDFs you have rights to host)
+```
+
+## Status emoji legend (used in sector status tables)
+- 🟢 Complete
+- 🟡 In progress
+- 🔴 Not started
